@@ -6,21 +6,21 @@ url: https://github.com/HKUST-Aerial-Robotics/TimeOptimizer
 commit: 40b2377
 paper: Optimal Time Allocation for Quadrotor Trajectory Generation
 languages: C++ (ROS 1 catkin), Python 2 plot script
-ros: ROS 1 Noetic (upstream: Kinetic)
+ros: "ROS 1 Noetic (upstream: Kinetic)"
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/headless_demo.launch, docker/check_demo.py, docker/verify_socp.py, docker/mosek_shim/mosek.h, docker/mosek_shim/mosek_shim.cpp
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: bundled (time_optimizer/traj.json, 5 waypoints)
-demo: paper's clean_demo headless: min-snap spatial trajectory through traj.json waypoints, SOCP re-timing (MOSEK replaced by Clarabel through a MOSEK-C-API shim), 100 Hz pos/vel/acc commands dumped and checked against limits; SOCP cross-checked with Clarabel-py, ECOS, SCS
+demo: "paper's clean_demo headless: min-snap spatial trajectory through traj.json waypoints, SOCP re-timing (MOSEK replaced by Clarabel through a MOSEK-C-API shim), 100 Hz pos/vel/acc commands dumped and checked against limits; SOCP cross-checked with Clarabel-py, ECOS, SCS"
 run_command: docker build --progress=plain -t osrr/hkust-aerial-robotics__timeoptimizer:demo . && docker run --rm --name osrr_timeopt -e ROS_MASTER_PORT=11499 osrr/hkust-aerial-robotics__timeoptimizer:demo
 result: success
-result_detail: traj.json (vmax 4, amax 3): Clarabel OPTIMAL in 22 iters, optimal time 16.817 s (heuristic 17.1 s), max |v| 4.000, max |a| 3.000 per axis, waypoints hit <2 cm; ECOS/Clarabel-py agree to 6.5e-8; [demo] RESULT: PASS
-fixes: MOSEK (licensed) replaced in-image by a MOSEK-C-API shim (mosek.h + libmosek64.so) solving the same SOCP with Clarabel 0.11.1 (ECOS 2.0.10 tried first: stalls at MAXIT); built only time_optimizer package on Noetic with -std=c++14 (PCL 1.10); headless launch without RViz; numpy/scipy pinned for scs/ecos wheels
+result_detail: "traj.json (vmax 4, amax 3): Clarabel OPTIMAL in 22 iters, optimal time 16.817 s (heuristic 17.1 s), max |v| 4.000, max |a| 3.000 per axis, waypoints hit <2 cm; ECOS/Clarabel-py agree to 6.5e-8; [demo] RESULT: PASS"
+fixes: "MOSEK (licensed) replaced in-image by a MOSEK-C-API shim (mosek.h + libmosek64.so) solving the same SOCP with Clarabel 0.11.1 (ECOS 2.0.10 tried first: stalls at MAXIT); built only time_optimizer package on Noetic with -std=c++14 (PCL 1.10); headless launch without RViz; numpy/scipy pinned for scs/ecos wheels"
 image_size: 4.7 GB
 build_minutes: 5
 work_minutes: 35
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
