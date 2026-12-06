@@ -52,3 +52,10 @@ docker run --rm --name osrr_timeopt -e ROS_MASTER_PORT=11499 osrr/hkust-aerial-r
 commands are published, then `docker/verify_socp.py` (re-solves the dumped SOCP with Clarabel and SCS, compares objectives and
 residuals) and `docker/check_demo.py` (per-axis |v|, |a| limits, waypoints passed, duration == SOCP optimum, faster than the
 heuristic allocation), and prints `[demo] RESULT: PASS|FAIL`. Env: `TRAJ_JSON`, `MAX_VEL`, `MAX_ACC`, `D_S`, `OUT_DIR`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/hkust-aerial-robotics__timeoptimizer:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/hkust-aerial-robotics__timeoptimizer:demo osrr/hkust-aerial-robotics__timeoptimizer:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
