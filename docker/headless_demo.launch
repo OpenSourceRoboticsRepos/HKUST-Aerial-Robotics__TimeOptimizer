@@ -1,0 +1,23 @@
+<!-- Headless copy of time_optimizer/launch/clean_demo.launch (same parameters, no RViz node).
+     Waypoints are read from $(arg pkg_path)/traj.json; pos/vel/acc/time.txt are dumped there. -->
+<launch>
+  <arg name="pkg_path" default="$(find time_optimizer)" />
+  <arg name="max_vel"  default="4.0" />
+  <arg name="max_acc"  default="3.0" />
+  <arg name="d_s"      default="0.1" />
+  <node pkg="time_optimizer" type="demo" name="demo" output="screen" required="true">
+      <param name="demo/use_interactive" value="false" />
+      <param name="demo/pkg_path"        value="$(arg pkg_path)" />
+
+      <param name="planning/d_s"        value="$(arg d_s)"/>
+      <param name="planning/rho"        value="0.0"/>
+      <param name="planning/max_vel"    value="$(arg max_vel)"  />
+      <param name="planning/max_acc"    value="$(arg max_acc)"  />
+      <param name="planning/max_d_acc"  value="3.0"  />
+      <param name="planning/dev_order"  value="4"    />
+      <param name="planning/min_order"  value="3"    />
+
+      <param name="vis/vis_traj_width"  value="0.15" />
+      <param name="vis/is_dump_data"    value="true" />
+  </node>
+</launch>
