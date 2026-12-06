@@ -92,7 +92,8 @@ No numeric table from the paper was reproduced.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2018/repos/HKUST-Aerial-Robotics__TimeOptimizer
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/HKUST-Aerial-Robotics__TimeOptimizer.git
+cd HKUST-Aerial-Robotics__TimeOptimizer
 docker build --progress=plain -t osrr/hkust-aerial-robotics__timeoptimizer:demo .
 docker run --rm --name osrr_timeopt -e ROS_MASTER_PORT=11499 osrr/hkust-aerial-robotics__timeoptimizer:demo
 # own waypoints / limits, keep outputs (time/pos/vel/acc.txt, socp.txt, demo.log):
